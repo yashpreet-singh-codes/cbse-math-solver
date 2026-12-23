@@ -15,7 +15,10 @@ def solve_quadratic(a, b, c):
         root = -b / (2*a)
         return f"One repeated real root: {root:.2f}"
     else:
-        return "No real roots (complex roots)."
+        real_part = -b/(2*a)
+        imag_part = math.sqrt(-discriminant)/(2*a)
+        return(f"Two complex roots:{real_part:.2f} + {imag_part:.2f}i"
+               f"and{real_part:.2f} - {imag_part:.2f}i")
 
 print("--- CBSE Quadratic Equation Solver ---")
 a = float(input("Enter coefficient a: "))
