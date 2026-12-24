@@ -24,9 +24,17 @@ def find_vertex(a, b, c):
     k = a * (h**2) + b * h + c
     point_type = "Minimum" if a > 0 else "Maximum"
     return f"Vertex ({point_type} point): ({h:.2f}, {k:.2f})"
+def vietas_analysis(a, b, c):
+    sum_roots = -b/a
+    prod_roots = c/a
+    sum_squares = (sum_roots**2) - (2 * prod_roots)
+    return (f"Vieta's Analysis -> Sum of roots: {sum_roots:.2f} | "
+            f"Product of roots: {prod_roots:.2f} | "
+            f"Sum of squares: {sum_squares:.2f} | ")
 print("--- CBSE Quadratic Equation Solver ---")
 a = float(input("Enter coefficient a: "))
 b = float(input("Enter coefficient b: "))
 c = float(input("Enter coefficient c: "))
 print(solve_quadratic(a, b, c))
-print(find_vertex(a,b,c))
+print(find_vertex(a, b, c))
+print(vietas_analysis(a, b, c))
