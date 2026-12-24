@@ -19,9 +19,14 @@ def solve_quadratic(a, b, c):
         imag_part = math.sqrt(-discriminant)/(2*a)
         return(f"Two complex roots:{real_part:.2f} + {imag_part:.2f}i"
                f"and{real_part:.2f} - {imag_part:.2f}i")
-
+def find_vertex(a, b, c):
+    h = -b / (2 * a)
+    k = a * (h**2) + b * h + c
+    point_type = "Minimum" if a > 0 else "Maximum"
+    return f"Vertex ({point_type} point): ({h:.2f}, {k:.2f})"
 print("--- CBSE Quadratic Equation Solver ---")
 a = float(input("Enter coefficient a: "))
 b = float(input("Enter coefficient b: "))
 c = float(input("Enter coefficient c: "))
 print(solve_quadratic(a, b, c))
+print(find_vertex(a,b,c))
